@@ -1,0 +1,80 @@
+.footer {
+    background-color: #450d0d;
+    /* Dark Red */
+    color: white;
+    padding: 2% 1% 1%;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    margin-top: 4%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    text-align: left;
+    margin-bottom: 1%;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 20%;
+    margin: 1%;
+}
+
+.footer-section h4 {
+    margin-bottom: 2%;
+    font-size: 100%;
+    /* keep scalable */
+    border-bottom: 0.1em solid #fff;
+    padding-bottom: 1%;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 3%;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: #ffd700;
+    /* Gold links */
+    font-size: 95%;
+}
+
+.footer-section ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 0.1em solid #fff;
+    padding-top: 1%;
+    font-size: 90%;
+}
+
+/* Social Media Icons Row */
+.footer-social {
+    text-align: center;
+    margin: 2% 0;
+}
+
+.footer-social a {
+    color: white;
+    font-size: 140%;
+    /* scalable instead of px */
+    margin: 0 2%;
+    display: inline-block;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.footer-social a:hover {
+    color: #ffd700;
+    /* Gold hover */
+    transform: scale(1.2);
+}
