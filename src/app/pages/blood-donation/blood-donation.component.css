@@ -1,0 +1,95 @@
+.donation-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.title {
+    color: #b30000;
+    font-weight: bold;
+}
+
+.subtitle {
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.blood-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.blood-buttons button {
+    border: 1px solid #b30000;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: white;
+    color: #b30000;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.blood-buttons button.active {
+    background: #b30000;
+    color: white;
+}
+
+.content-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.info {
+    flex: 1;
+}
+
+.take-box,
+.give-box {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.take-box {
+    background: #ffe0b2;
+}
+
+.give-box {
+    background: #bbdefb;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ccc;
+    margin-right: 10px;
+}
+
+.image-section {
+    flex: 2;
+    text-align: center;
+}
+
+.image-section img {
+    max-width: 260px;
+}
+
+.note {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.note span {
+    color: red;
+    font-weight: bold;
+}

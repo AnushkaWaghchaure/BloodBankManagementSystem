@@ -1,0 +1,73 @@
+<div class="form-container">
+<h2 class="form-title">Organize a Blood Donation Camp</h2>
+    <form [formGroup]="campForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Organizer Type:</label>
+                <select formControlName="organizerType">
+                    <option value="">Select</option>
+                    <option value="NGO">NGO</option>
+                    <option value="Student">Student</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div *ngIf="submitted && campForm.get('organizerType')?.invalid" class="error">
+                    Please select organizer type
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Organizer/College/NGO Name:</label>
+                <input type="text" formControlName="organizerName" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Contact Person:</label>
+                <input type="text" formControlName="contactPerson" />
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" formControlName="email" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" formControlName="phone" />
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Date:</label>
+                <input type="date" formControlName="date" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Preferred Time:</label>
+                <input type="time" formControlName="time" />
+            </div>
+
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" formControlName="location" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group full-width">
+                <label>Additional Notes:</label>
+                <textarea formControlName="notes"></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <button type="submit">Submit Request</button>
+            <button routerLink="/">Cancel</button>
+        </div>
+    </form>
+</div>

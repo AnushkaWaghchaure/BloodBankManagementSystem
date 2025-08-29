@@ -1,0 +1,51 @@
+<div class="donation-container">
+    <h2>Types of Donation</h2>
+
+    <!-- Intro description -->
+    <p class="description">
+        The average human body contains about five litres of blood, which is made of several cellular and non-cellular
+        components such as
+        <span class="highlight">Red blood cell, Platelet, and Plasma.</span>
+    </p>
+
+    <div class="donation-content">
+        <!-- Side menu with donation type buttons -->
+        <div class="donation-menu">
+            <button *ngFor="let donation of donationTypes" (click)="selectDonation(donation)"
+                [class.active]="selectedDonation === donation">
+                {{ donation.name }}
+            </button>
+        </div>
+
+        <!-- Donation details: text left, image right -->
+        <div class="donation-details">
+            <div class="donation-text">
+                <h3>{{ selectedDonation.name }}</h3>
+
+                <p><strong>What is it?</strong></p>
+                <p>{{ selectedDonation.description }}</p>
+
+                <p><strong>Who can donate?</strong></p>
+                <p>{{ selectedDonation.whoCanDonate }}</p>
+
+                <p><strong>User for?</strong></p>
+                <p>{{ selectedDonation.userFor }}</p>
+
+                <p><strong>Lasts For?</strong></p>
+                <p>{{ selectedDonation.lastsFor }}</p>
+
+                <p><strong>How long does it take to donate?</strong></p>
+                <p>{{ selectedDonation.donationTime }}</p>
+
+                <p><strong>How often can I donate?</strong></p>
+                <p>{{ selectedDonation.donationFrequency }}</p>
+            </div>
+
+            <!-- Image on the right -->
+            <img [src]="selectedDonation.image" alt="{{ selectedDonation.name }}">
+        </div>
+    </div>
+
+    <!-- Call-to-action button -->
+    <button class="donate-btn">Find Nearest Blood Center To Donate ➜</button>
+</div>

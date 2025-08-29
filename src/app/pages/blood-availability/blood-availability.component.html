@@ -1,0 +1,66 @@
+<div class="container">
+    <h2>Search Blood Availability</h2>
+
+    <!-- Search Form -->
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="search-form">
+        <div class="form-row">
+            <label>State:</label>
+            <select formControlName="state" (change)="onStateChange($event)">
+                <option value="">-- Select State --</option>
+                <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>District:</label>
+            <select formControlName="district">
+                <option value="">-- Select District --</option>
+                <option *ngFor="let d of filteredDistricts" [value]="d">{{ d }}</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Blood Group:</label>
+            <select formControlName="bloodGroup">
+                <option value="">-- Select Blood Group --</option>
+                <option *ngFor="let bg of bloodGroups" [value]="bg">{{ bg }}</option>
+            </select>
+        </div>
+
+        <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <!-- Donor List -->
+    <div *ngIf="donors.length > 0" class="donor-list">
+        <h3>Available Donors</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Contact No</th>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>Blood Group</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let donor of donors">
+                    <td>{{ donor.firstName }}</td>
+                    <td>{{ donor.lastName }}</td>
+                    <td>{{ donor.mobile }}</td>
+                    <td>{{ donor.state }}</td>
+                    <td>{{ donor.district }}</td>
+                    <td>{{ donor.bloodGroup }}</td>
+                    <td>
+                        <button (click)="requestBlood(donor)">Request</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- No Donor Message -->
+    <p *ngIf="donors.length === 0 && searched">No donors found for selected criteria.</p>
+</div>

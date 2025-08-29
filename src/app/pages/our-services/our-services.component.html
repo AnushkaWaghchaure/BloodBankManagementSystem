@@ -1,0 +1,10 @@
+
+<div class="our-services-container">
+    <h2 class="title">Our Services</h2>
+    <div class="card-container">
+        <div class="service-card" *ngFor="let service of services">
+            <img [src]="service.icon" [alt]="service.title" class="service-icon" />
+            <p>{{ service.title }}</p>
+        </div>
+    </div>
+</div>

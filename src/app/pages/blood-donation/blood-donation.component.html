@@ -1,0 +1,42 @@
+<div class="donation-container">
+    <h2 class="title">Learn About Donation</h2>
+
+    <p class="subtitle">Select your Blood Type</p>
+
+
+    <div class="blood-buttons">
+        <button *ngFor="let type of bloodTypes" (click)="selectType(type)"
+            [ngClass]="{'active': selectedType === type}">
+            {{ type }}
+        </button>
+    </div>
+
+    <div class="content-box">
+
+        <div class="info">
+            <div class="take-box">
+                <div class="icon"></div>
+                <div>
+                    <h3>You can take from</h3>
+                    <p>{{ compatibility[selectedType].take.join(' , ') }}</p>
+                </div>
+            </div>
+
+            <div class="give-box">
+                <div class="icon"></div>
+                <div>
+                    <h3>You can give to</h3>
+                    <p>{{ compatibility[selectedType].give.join(' , ') }}</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="image-section">
+            <img src="bloodDonation.jpeg" alt="Blood Donation">
+            <p class="note">
+                One Blood Donation can save up to <span>Three Lives</span>
+            </p>
+        </div>
+    </div>
+</div>

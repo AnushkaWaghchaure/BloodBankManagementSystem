@@ -1,0 +1,137 @@
+/* Section background */
+.donation-process {
+    height: 300px;
+    text-align: center;
+    padding: 30px 10px 40px;
+    background:
+        radial-gradient(1200px 500px at 50% -100%, #ffd3d3 0%, #f9c2c2 40%, #f7b6b6 60%, #f7b6b6 100%),
+        url('/assets/background.png') no-repeat center center;
+        
+    background-size: cover;
+    background-attachment: fixed;
+    /* optional for parallax effect */
+}
+
+/* Title */
+.heading {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 20px;
+    color: #a10f14;
+    letter-spacing: .3px;
+}
+
+.heading span {
+    color: #222;
+}
+
+/* Row container */
+.process-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;
+    /* single row */
+    overflow-x: auto;
+    /* allow scroll on smaller screens */
+    padding-bottom: 10px;
+}
+
+/* Card */
+.process-card {
+    width: 300px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.9);
+    /* slightly transparent for better blending */
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .06);
+    padding: 18px 10px;
+    margin-top: 37px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    flex-shrink: 0;
+    transition: transform .25s ease;
+    backdrop-filter: blur(6px);
+    /* glassmorphism effect */
+    cursor: pointer;
+}
+
+/* Hover Zoom (icon + title) */
+.process-card:hover .process-icon,
+.process-card:hover .process-title {
+    transform: scale(1.08);
+}
+
+/* Icon */
+.process-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 6px;
+    object-fit: contain;
+    transition: transform .25s ease;
+}
+
+/* Title */
+.process-title {
+    margin: 4px 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #c2181a;
+    transition: transform .25s ease;
+}
+
+/* Description - always visible */
+.process-desc {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.4;
+    margin-top: 4px;
+    opacity: 1;
+    /* always visible */
+    max-height: none;
+    /* no limit */
+    display: block;
+    /* ensure it shows */
+}
+
+/* Optional: smooth hover for the entire card */
+.process-card:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Arrow (if used) */
+.arrow {
+    font-size: 30px;
+    color: white;
+    font-weight: 990;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+    user-select: none;
+    margin-top: 50px;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .heading {
+        font-size: 26px;
+    }
+
+    .process-card {
+        width: 140px;
+        padding: 14px;
+    }
+
+    .process-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .process-title {
+        font-size: 13px;
+    }
+
+    .process-desc {
+        font-size: 11px;
+    }
+}

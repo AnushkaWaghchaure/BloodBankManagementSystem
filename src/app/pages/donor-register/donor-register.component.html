@@ -1,0 +1,185 @@
+<h2>Donor Registration</h2>
+
+<form [formGroup]="donorForm" (ngSubmit)="onSubmit()">
+
+    <!-- First & Last Name -->
+    <div class="form-row">
+        <div class="form-group">
+            <label>First Name: <span class="required">*</span></label>
+            <input type="text" formControlName="firstName" />
+            <div class="error"
+                *ngIf="donorForm.get('firstName')?.touched && donorForm.get('firstName')?.hasError('required')">
+                First Name is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Last Name: <span class="required">*</span></label>
+            <input type="text" formControlName="lastName" />
+            <div class="error"
+                *ngIf="donorForm.get('lastName')?.touched && donorForm.get('lastName')?.hasError('required')">
+                Last Name is required
+            </div>
+        </div>
+    </div>
+
+    <!-- Age & Gender -->
+    <div class="form-row">
+        <div class="form-group">
+            <label>Age: <span class="required">*</span></label>
+            <input type="number" formControlName="age" />
+            <div class="error" *ngIf="donorForm.get('age')?.touched && donorForm.get('age')?.invalid">
+                Age must be between 18 and 65
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Gender: <span class="required">*</span></label>
+            <select formControlName="gender">
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <div class="error"
+                *ngIf="donorForm.get('gender')?.touched && donorForm.get('gender')?.hasError('required')">
+                Gender is required
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile & Email -->
+    <div class="form-row">
+        <div class="form-group">
+            <label>Mobile: <span class="required">*</span></label>
+            <input type="text" formControlName="mobile" />
+            <div class="error" *ngIf="donorForm.get('mobile')?.touched && donorForm.get('mobile')?.invalid">
+                Enter a valid 10-digit mobile number
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" formControlName="email" />
+            <div class="error" *ngIf="donorForm.get('email')?.touched && donorForm.get('email')?.invalid">
+                Enter a valid email
+            </div>
+        </div>
+    </div>
+
+    <!-- State & District -->
+    <div class="form-row">
+        <div class="form-group">
+            <label>State: <span class="required">*</span></label>
+            <select formControlName="state">
+                <option value="">Select State</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Gujarat</option>
+                <option>Delhi</option>
+                <option>Tamil Nadu</option>
+            </select>
+            <div class="error" *ngIf="donorForm.get('state')?.touched && donorForm.get('state')?.hasError('required')">
+                State is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>District: <span class="required">*</span></label>
+            <select formControlName="district">
+                <option value="">Select District</option>
+                <option>Pune</option>
+                <option>Mumbai</option>
+                <option>Nashik</option>
+                <option>Nagpur</option>
+                <option>Aurangabad</option>
+            </select>
+            <div class="error"
+                *ngIf="donorForm.get('district')?.touched && donorForm.get('district')?.hasError('required')">
+                District is required
+            </div>
+        </div>
+    </div>
+
+    <!-- Address & Pincode -->
+    <div class="form-row">
+        <div class="form-group">
+            <label>Address:</label>
+            <input type="text" formControlName="address" />
+        </div>
+
+        <div class="form-group">
+            <label>Pin Code: <span class="required">*</span></label>
+            <input type="text" formControlName="pincode" />
+            <div class="error" *ngIf="donorForm.get('pincode')?.touched && donorForm.get('pincode')?.invalid">
+                Enter a valid 6-digit pincode
+            </div>
+        </div>
+    </div>
+
+<!-- Blood Group & Donor Type -->
+<div class="form-row">
+    <div class="form-group">
+        <label>Blood Group: <span class="required">*</span></label>
+        <select formControlName="bloodGroup">
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="donartype">Donor Type</label>
+        <select formControlName="donartype" id="donartype">
+            <option value="">Select Donor Type</option>
+            <option value="Free">Free</option>
+            <option value="Paid">Paid</option>
+        </select>
+    </div>
+</div>
+
+<!-- Available & Password -->
+<div class="form-row">
+    <div class="form-group">
+        <label>Available: <span class="required">*</span></label>
+        <select formControlName="available">
+            <option value="">Select Availability</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Password: <span class="required">*</span></label>
+        <input type="password" formControlName="password" />
+    </div>
+</div>
+
+    <!-- Captcha Centered -->
+    <div class="form-row" style="justify-content: center; text-align: center;">
+        <div class="form-group" style="max-width: 300px; width: 100%;">
+            <label>Captcha: <span class="required">*</span></label>
+    
+            <!-- STATIC Captcha Text -->
+            <div class="captcha-box" style="font-weight: bold; font-size: 22px; letter-spacing: 5px; 
+                    border: 1px solid #a00; padding: 8px; margin-bottom: 10px; 
+                    user-select: none;">
+                7X9PQ <!-- 👈 This is the static captcha text -->
+            </div>
+    
+            <input type="text" formControlName="captcha" placeholder="Enter Captcha" />
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+    <button type="submit" class="btn btn-danger">Register</button>
+        <button type="reset">Reset</button>
+    </div>
+</form>

@@ -1,0 +1,103 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    max-width: 950px;
+    margin: auto;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fafafa;
+    transition: all 0.3s ease-in-out;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #06d6a0;
+    box-shadow: 0 0 8px rgba(6, 214, 160, 0.4);
+    background: #fff;
+}
+
+/* Buttons */
+button[type="submit"],
+button[routerLink] {
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #06d6a0, #118ab2);
+    color: white;
+    box-shadow: 0 4px 12px rgba(6, 214, 160, 0.3);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(6, 214, 160, 0.4);
+}
+
+button[routerLink] {
+    background: #f77f00;
+    color: white;
+    box-shadow: 0 4px 12px rgba(247, 127, 0, 0.3);
+}
+
+button[routerLink]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(247, 127, 0, 0.4);
+}
+
+/* Full-width for long fields */
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+/* Textarea adjustment */
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}

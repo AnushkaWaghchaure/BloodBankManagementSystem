@@ -1,0 +1,22 @@
+<section class="donation-process">
+    <!-- Heading -->
+    <h2 class="heading">
+        How Donation <span>Works?</span>
+    </h2>
+
+    <!-- Steps Container -->
+    <div class="process-container">
+        <ng-container *ngFor="let s of steps; let i = index">
+            <!-- Card -->
+            <article class="process-card">
+                <img [src]="s.icon" [alt]="s.title" class="process-icon" />
+                <h3 class="process-title">{{ s.title }}</h3>
+                <p class="process-desc">{{ s.desc }}</p>
+            </article>
+
+            <!-- Arrow (not after last step) -->
+            <div class="arrow" *ngIf="i < steps.length - 1">&gt;</div>
+
+        </ng-container>
+    </div>
+</section>

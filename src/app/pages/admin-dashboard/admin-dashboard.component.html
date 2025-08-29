@@ -1,0 +1,122 @@
+<!-- <div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <div class="card">
+        <h3 class="section-title">Donor List</h3>
+        <table class="donor-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Blood Group</th>
+                    <th>Available</th>
+                    <th>Address</th>
+                    <th>District</th>
+                    <th>State</th>
+                    <th>Pincode</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let donor of donors">
+                    <td>{{ donor.donorId }}</td>
+                    <td>{{ donor.firstName }}</td>
+                    <td>{{ donor.lastName }}</td>
+                    <td>{{ donor.gender }}</td>
+                    <td>{{ donor.age }}</td>
+                    <td>{{ donor.email }}</td>
+                    <td>{{ donor.mobile }}</td>
+                    <td>{{ donor.bloodGroup }}</td>
+                    <td>{{ donor.available ? 'Yes' : 'No' }}</td>
+                    <td>{{ donor.address }}</td>
+                    <td>{{ donor.district }}</td>
+                    <td>{{ donor.state }}</td>
+                    <td>{{ donor.pincode }}</td>
+                    <td>
+                        <button class="btn-delete" (click)="deleteDonor(donor.donor_id)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div> -->
+
+
+    <!-- Add New Blood Camp
+    <h3>Add New Blood Camp</h3>
+    <form (ngSubmit)="addCamp()" class="camp-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Camp Name:</label>
+                <input type="text" [(ngModel)]="newCamp.name" name="campName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" [(ngModel)]="newCamp.location" name="campLocation" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date:</label>
+                <input type="date" [(ngModel)]="newCamp.date" name="campDate" required>
+            </div>
+
+            <div class="form-group btn-container">
+                <button type="submit">Add Camp</button>
+            </div>
+        </div>
+    </form> -->
+
+<div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <div class="card">
+        <h3 class="section-title">Donor List</h3>
+        <table class="donor-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Blood Group</th>
+                    <th>Available</th>
+                    <th>Donor Type</th> <!-- ✅ Added -->
+                    <th>Address</th>
+                    <th>District</th>
+                    <th>State</th>
+                    <th>Pincode</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let donor of donors">
+                    <td>{{ donor.donorId }}</td>
+                    <td>{{ donor.firstName }}</td>
+                    <td>{{ donor.lastName }}</td>
+                    <td>{{ donor.gender }}</td>
+                    <td>{{ donor.age }}</td>
+                    <td>{{ donor.email }}</td>
+                    <td>{{ donor.mobile }}</td>
+                    <td>{{ donor.bloodGroup }}</td>
+                    <td>{{ donor.available ? 'Yes' : 'No' }}</td>
+                    <td>{{ donor.donartype }}</td> <!-- ✅ Display donor type -->
+                    <td>{{ donor.address }}</td>
+                    <td>{{ donor.district }}</td>
+                    <td>{{ donor.state }}</td>
+                    <td>{{ donor.pincode }}</td>
+                    <td>
+                        <button class="btn-delete" (click)="deleteDonor(donor.donorId)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+
+
+<div class="carousel">
+
+    <img [src]="images[currentIndex]" alt="carousel image" />
+
+    <div class="dots">
+        <span *ngFor="let img of images; let i = index" [class.active]="i === currentIndex" (click)="currentIndex = i">
+
+        </span>
+    </div>
+</div>
+
+<app-our-services></app-our-services>
+<section id="about" class="page-section">
+    <app-about></app-about>
+</section>
+<app-blood-donation></app-blood-donation>
+<app-eventandcollaboration></app-eventandcollaboration>
+<app-donation-steps></app-donation-steps>
+<app-donation-types></app-donation-types>
+
+
+
